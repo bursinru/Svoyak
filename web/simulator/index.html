@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svoyak Pack Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Svoyak Pack Studio</h1>
+      <p>Готово для деплоя на Vercel. Создавайте, редактируйте и экспортируйте свои паки.</p>
+    </header>
+
+    <section class="panel controls">
+      <button id="createPackButton" class="primary">+ Новый пак</button>
+      <label class="fileLabel">
+        Импорт JSON
+        <input id="importInput" type="file" accept="application/json" />
+      </label>
+    </section>
+
+    <section id="packsRoot" class="packs"></section>
+  </main>
+
+  <template id="packTemplate">
+    <article class="panel pack">
+      <div class="row between">
+        <input data-field="name" class="titleInput" placeholder="Название пака" />
+        <div class="row actions">
+          <button data-action="export">Экспорт</button>
+          <button data-action="delete" class="danger">Удалить</button>
+        </div>
+      </div>
+
+      <label class="label">Описание
+        <textarea data-field="description" rows="2" placeholder="Короткое описание"></textarea>
+      </label>
+
+      <div class="row between compact">
+        <h3>Раунды</h3>
+        <button data-action="add-round">+ Раунд</button>
+      </div>
+
+      <div data-slot="rounds" class="stack"></div>
+    </article>
+  </template>
+
+  <template id="roundTemplate">
+    <section class="subPanel">
+      <div class="row between compact">
+        <input data-field="name" placeholder="Название раунда" />
+        <div class="row actions">
+          <button data-action="add-theme">+ Тема</button>
+          <button data-action="delete" class="danger">Удалить</button>
+        </div>
+      </div>
+      <div data-slot="themes" class="stack"></div>
+    </section>
+  </template>
+
+  <template id="themeTemplate">
+    <section class="subPanel nested">
+      <div class="row between compact">
+        <input data-field="name" placeholder="Название темы" />
+        <div class="row actions">
+          <button data-action="add-question">+ Вопрос</button>
+          <button data-action="delete" class="danger">Удалить</button>
+        </div>
+      </div>
+      <div data-slot="questions" class="stack"></div>
+    </section>
+  </template>
+
+  <template id="questionTemplate">
+    <section class="question">
+      <div class="row gap">
+        <input data-field="price" type="number" min="100" step="100" value="100" />
+        <input data-field="question" placeholder="Текст вопроса" />
+      </div>
+      <div class="row gap">
+        <input data-field="answer" placeholder="Ответ" />
+        <button data-action="delete" class="danger">Удалить</button>
+      </div>
+    </section>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

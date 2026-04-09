@@ -1,14 +1,12 @@
 {
-  "name": "web",
+  "name": "svoyak-pack-studio",
   "version": "1.0.0",
-  "description": "",
-  "main": "logic.js",
+  "private": true,
+  "description": "Static pack editor ready for Vercel deployment",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "npx serve . -l 4173",
+    "check": "node --check app.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@microsoft/signalr": "^6.0.4"
   }
