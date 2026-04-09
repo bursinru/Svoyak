@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c1028;
+  --panel: #171d3f;
+  --panel2: #111632;
+  --text: #eef2ff;
+  --accent: #5f8dff;
+  --danger: #c24141;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #172460 0%, var(--bg) 60%);
+  color: var(--text);
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.header h1 { margin: 0; }
+.panel {
+  background: var(--panel);
+  border: 1px solid #2f3975;
+  border-radius: 10px;
+  padding: 14px;
+}
+.controls { display: flex; gap: 10px; align-items: center; margin: 16px 0; }
+.packs { display: grid; gap: 16px; }
+
+.row { display: flex; align-items: center; }
+.row.gap { gap: 8px; }
+.row.between { justify-content: space-between; }
+.row.actions { gap: 8px; }
+.compact { margin: 8px 0; }
+
+button, .fileLabel {
+  border: none;
+  border-radius: 8px;
+  background: #2f4c9f;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+button.primary { background: var(--accent); color: #020617; font-weight: 600; }
+button.danger { background: var(--danger); }
+.fileLabel input { display: none; }
+
+input, textarea {
+  width: 100%;
+  border: 1px solid #33408a;
+  border-radius: 8px;
+  background: var(--panel2);
+  color: var(--text);
+  padding: 8px;
+}
+.titleInput { font-size: 18px; font-weight: 600; }
+.label { display: block; margin-top: 12px; }
+
+.subPanel {
+  border: 1px solid #303d7e;
+  border-radius: 8px;
+  padding: 10px;
+  background: #0f1430;
+}
+.subPanel.nested { margin-left: 12px; }
+.stack { display: grid; gap: 10px; margin-top: 8px; }
+.question {
+  border: 1px solid #37478f;
+  border-radius: 8px;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}

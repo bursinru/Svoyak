@@ -48,3 +48,27 @@ WiX Toolset is required to build app installers.
 
 * *tools/simulator-build.ps1* - builds a SImulator project in Release configuration;
 * *tools/simulator-publish.ps1* - publishes a SImulator project in Release configuration for win-x86 architecture as a compressed single file;
+# Vercel deployment (Pack Studio)
+
+A lightweight web editor for creating custom packs is available in `web/simulator`.
+
+## Local run
+
+```bash
+cd web/simulator
+npm install
+npm run start
+```
+
+## Deploy to Vercel
+
+1. Import repository into Vercel.
+2. Set **Root Directory** to `web/simulator`.
+3. Leave build command empty (static app).
+4. Deploy.
+
+The app supports:
+- creating your own packs (rounds, themes, questions);
+- importing pack from JSON;
+- exporting pack to JSON;
+- autosave in browser localStorage.
